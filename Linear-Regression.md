@@ -64,6 +64,25 @@ int OnInit()
   }
 
 ```
+![bandicam 2023-01-28 20-51-03-579](https://user-images.githubusercontent.com/65341461/215283216-6a9bc531-8b3e-48da-8fba-f9cfec06af8d.png)
+
+# Evaluating the LR model
+
+Now that you have trained the model you can use the Metrics Class to evaluate how good your model is by checking the accuracy.
+
+```MQL5
+//--- Still on the Init function
+
+   vector train_pred = Linear_reg.LRModelPred(xtrain);
+   
+   double accuracy = metrics.r_squared(ytrain,train_pred);
+   
+   Print("Trained model Accuracy ",accuracy);
+
+```
+![accuracy](https://user-images.githubusercontent.com/65341461/215283837-fd20bffb-c5b3-4b6d-ac99-fdd475c60b43.png)
+
+# Making Real-time prediction of the market using the Trained model
 
 
 
