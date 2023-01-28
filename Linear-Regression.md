@@ -1,0 +1,75 @@
+# Importing the Library
+
+Let's say you want to create a trading robot/An expert Advisor. The first step would be to import the Linear Regression Library.
+
+<img align="right" height="200" width="150" src="https://user-images.githubusercontent.com/65341461/215279563-8f9b8216-fde8-4751-86a7-f48aab6e2720.png">
+
+`#include <MALE5\Linear Regression\Linear Regression.mqh>`
+
+Then next you want to call one among the three class constructors of the Linear Regression class which are;
+
+
+```MQL5
+CLinearRegression(matrix &x_matrix, vector &y_vector); //Least squares estimator
+CLinearRegression(matrix<double> &x_matrix(matrix<double> &x_matrix,vector &y_vector, scaler NORM_ENUM, double Lr, uint iters = 1000); //Lr by Gradient descent
+CLinearRegression(matrix &x_matrix,vector &y_vector, vector &coeff_vector);
+```
+
+# Linear Regression by Least Square Method.
+
+This is the most popular way of finding the coefficients of a linear regression model, here is how to do it. I will be using the Rsi indicator to train the linear regression model to predict the current symbol price movement.
+
+```MQL5
+#include <MALE5\Linear Regression\Linear Regression.mqh>
+#include <MALE5\matrix_utils.mqh>
+
+CLinearRegression *Linear_reg;
+CMatrixutils matrix_utils;
+
+#define  TRAIN_BARS 1000 //The total number of bars we want to train our model
+
+input int rsi_period = 13;
+
+
+matrix xtrain(TRAIN_BARS,1); //1000 rows 1 column matrix
+vector ytrain(TRAIN_BARS);   //1000 size vector
+
+//+------------------------------------------------------------------+
+//| Expert initialization function                                   |
+//+------------------------------------------------------------------+
+int OnInit()
+  {
+//-- collecting the data
+
+   
+   double rsi_buff[];
+   
+   int rsi_handle = iRSI(Symbol(),PERIOD_CURRENT,rsi_period,PRICE_CLOSE);
+   CopyBuffer(rsi_handle,0,0,TRAIN_BARS,rsi_buff); //get rsi values
+   
+   vector v = matrix_utils.ArrayToVector(rsi_buff); //store the rsi values to a vector
+   
+   xtrain.Col(v,0); //store that vector into a first and only column in the x matrix
+   
+   ytrain.CopyRates(Symbol(),PERIOD_CURRENT,COPY_RATES_CLOSE,0,TRAIN_BARS); //copy the closing prices into a y vector 
+   
+//--- 
+   
+   Linear_reg = new CLinearRegression(xtrain,ytrain); //Train the Linear model
+   
+   Print("Trained model coefficients\n",Linear_reg.Betas); 
+    
+//---
+   return(INIT_SUCCEEDED);
+  }
+
+```
+
+
+
+
+
+
+
+
+
