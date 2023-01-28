@@ -23,5 +23,8 @@ Below is the overview of the Functions in the class and what they do:
 | `void VectorRemoveIndex(vector &v, ulong index);` | Just Like [Array Remove](https://www.mql5.com/en/docs/array/arrayremove). This function removes just a specific value at a given index from a vector |
 | `void XandYSplitMatrices(const matrix &matrix_, matrix &xmatrix, vector &y_vector, int y_column=-1);` | Splits the matrix into independent variables matrix and a target variable vector. The y_column dictates which is the target vector, if left to default value the last column of a matrix will be treated as the dependent variable/y vector |
 | `void TrainTestSplitMatrices(matrix &matrix_,matrix &x_train,vector &y_train,matrix &x_test, vector &y_test,double train_size=0.7,uint random_state=NULL);` | Just like [sklearn.train_test_split](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html) This function splits the given dataset matrix into random training and testing datasets |
+| `matrix DesignMatrix(matrix &x_matrix);` | Creates a [Design Matrix](https://en.wikipedia.org/wiki/Design_matrix) out of a given matrix. _**Returns a matrix**_ |
+| `matrix OneHotEncoding(vector &v);` |  Create a One Hot encoded matrix from a given vector of classes. [Why is it important?](https://machinelearningmastery.com/why-one-hot-encode-data-in-machine-learning/). **_It returns a matrix_ of course** |
+
 
  
