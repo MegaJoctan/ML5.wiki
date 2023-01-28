@@ -25,6 +25,10 @@ Below is the overview of the Functions in the class and what they do:
 | `void TrainTestSplitMatrices(matrix &matrix_,matrix &x_train,vector &y_train,matrix &x_test, vector &y_test,double train_size=0.7,uint random_state=NULL);` | Just like [sklearn.train_test_split](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html) This function splits the given dataset matrix into random training and testing datasets |
 | `matrix DesignMatrix(matrix &x_matrix);` | Creates a [Design Matrix](https://en.wikipedia.org/wiki/Design_matrix) out of a given matrix. _**Returns a matrix**_ |
 | `matrix OneHotEncoding(vector &v);` |  Create a One Hot encoded matrix from a given vector of classes. [Why is it important?](https://machinelearningmastery.com/why-one-hot-encode-data-in-machine-learning/). **_It returns a matrix_ of course** |
+| `vector Classes(vector &v);` | Returns the number of classes available in a vector of integers. Example a vector of {1,0,0} has 2 classes This function returns the vector of classes available in a given vector. In this case, it will return {1,0} |
+| `vector Random(int min, int max, int size,uint random_stat=NULL);`  `vector Random(double min, double max, int size,uint random_stat=NULL);`  | **Returns a vector integer and double** random generated pseudo numbers respectively |
+| `vector Append(vector &v1, vector &v2);` | Appends vector v2 at the end of vector v1. **_Returns a vector_**. For example v1={1,2} v2={3,4} The returned vector will be {1,2,3,4} |
+| `bool Copy(const vector &src,vector &dst,ulong src_start,ulong total=WHOLE_ARRAY);` | Like [ArrayCopy](https://www.mql5.com/en/docs/array/arraycopy), It copies one vector into another |
 
 
  
