@@ -33,4 +33,5 @@ Below is the overview of the Functions in the class and what they do:
 | `void ReverseOrder(vector &v);` | It sorts the vector in a backward direction. For example: vector is ={1,2,3,4} will be set to {4,3,2,1} |
 | `matrix DBtoMatrix(int db_handle, string table_name,string &column_names[],int total=WHOLE_ARRAY);` | Loads the Entire SQLite database to a matrix. **_Returns a matrix, of course, you think!!!_**
 
+For a more detailed explanation read this Article [https://www.mql5.com/en/articles/11858](https://www.mql5.com/en/articles/11858)
  
