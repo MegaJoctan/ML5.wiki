@@ -1,4 +1,4 @@
-# Importing the Library
+# Creating a LR model instance
 
 Let's say you want to create a trading robot/An expert Advisor. The first step would be to import the Linear Regression Library.
 
@@ -8,12 +8,17 @@ Let's say you want to create a trading robot/An expert Advisor. The first step w
 
 Then next you want to call one among the three class constructors of the Linear Regression class which are;
 
-
 ```MQL5
 CLinearRegression(matrix &x_matrix, vector &y_vector); //Least squares estimator
 CLinearRegression(matrix<double> &x_matrix(matrix<double> &x_matrix,vector &y_vector, scaler NORM_ENUM, double Lr, uint iters = 1000); //Lr by Gradient descent
 CLinearRegression(matrix &x_matrix,vector &y_vector, vector &coeff_vector);
 ```
+
+In the library there are two most popular ways to train a linear regression model;
+* [Least Squares](https://www.mql5.com/en/articles/10928) - `CLinearRegression(matrix &x_matrix, vector &y_vector);`
+* [Gradient Descent](https://www.mql5.com/en/articles/11200) - `CLinearRegression(matrix<double> &x_matrix(matrix<double> &x_matrix,vector &y_vector, scaler NORM_ENUM, double Lr, uint iters = 1000);`
+
+Each of the methods will help you attain your goal of training the model, even though it is important that one understands what each method trains the model and how they operate as they may lead to slightly different outcomes. Once you've initiated the class the rest is the same, below processes follow.
 
 # Linear Regression by Least Square Method.
 
@@ -109,7 +114,14 @@ void OnTick()
   }
 ```
 
-
+**Don't forget to delete the class object**
+```MQL5
+void OnDeinit(const int reason)
+  {
+//---
+      delete (Linear_reg); //Delete the object
+  }
+```
 
 
 
