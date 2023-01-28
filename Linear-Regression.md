@@ -2,7 +2,7 @@
 
 Let's say you want to create a trading robot/An expert Advisor. The first step would be to import the Linear Regression Library.
 
-<img align="right" height="200" width="150" src="https://user-images.githubusercontent.com/65341461/215279563-8f9b8216-fde8-4751-86a7-f48aab6e2720.png">
+![directory](https://user-images.githubusercontent.com/65341461/215279563-8f9b8216-fde8-4751-86a7-f48aab6e2720.png)
 
 `#include <MALE5\Linear Regression\Linear Regression.mqh>`
 
@@ -34,6 +34,8 @@ input int rsi_period = 13;
 matrix xtrain(TRAIN_BARS,1); //1000 rows 1 column matrix
 vector ytrain(TRAIN_BARS);   //1000 size vector
 
+double rsi_buff[];
+int rsi_handle;
 //+------------------------------------------------------------------+
 //| Expert initialization function                                   |
 //+------------------------------------------------------------------+
@@ -42,9 +44,8 @@ int OnInit()
 //-- collecting the data
 
    
-   double rsi_buff[];
    
-   int rsi_handle = iRSI(Symbol(),PERIOD_CURRENT,rsi_period,PRICE_CLOSE);
+   rsi_handle = iRSI(Symbol(),PERIOD_CURRENT,rsi_period,PRICE_CLOSE);
    CopyBuffer(rsi_handle,0,0,TRAIN_BARS,rsi_buff); //get rsi values
    
    vector v = matrix_utils.ArrayToVector(rsi_buff); //store the rsi values to a vector
@@ -82,9 +83,31 @@ Now that you have trained the model you can use the Metrics Class to evaluate ho
 ```
 ![accuracy](https://user-images.githubusercontent.com/65341461/215283837-fd20bffb-c5b3-4b6d-ac99-fdd475c60b43.png)
 
-# Making Real-time prediction of the market using the Trained model
+# Making Real-time predictions of the market using the Trained model
 
+```MQL5
+void OnTick()
+  {
+//---
 
+   CopyBuffer(rsi_handle,0,0,TRAIN_BARS,rsi_buff); //get rsi values
+    
+    MqlTick ticks;
+    SymbolInfoTick(Symbol(),ticks);
+    
+    int signal =-1;
+    
+    vector v= {rsi_buff[0]}; //predictors vector | rsi indicator in this case
+    
+    double pred = Linear_reg.LRModelPred(v); //predict the next price using the rsi indicator
+    
+    if (pred >= ticks.ask) //lr model predicted price will go up than the current price
+      signal = 1; //buy signal
+    else
+      signal = 0; //sell signal
+      
+  }
+```
 
 
 
