@@ -6,6 +6,8 @@ As you may know that matrices are the foundation of Machine Learning algorithms,
 
 There is a Standard Library for [Matrices and Vectors in MQL5](https://www.mql5.com/en/docs/basis/types/matrix_vector) that helps with a lot of data manipulations and helps find derivatives of matrices, loss function _ML stuff you know !!!_. This matrix utility class extends some of the functionality that is not yet available in this Standard Library at the time I'm writing this wiki.
 
+> The index in matrices is just like in Arrays they Start from 0 row and 0 column,  meaning row 1 and column 1 respectively
+
 Below is the overview of the Functions in the class and what they do:
 
 |               Function                                       |                                  What it does                                        |
@@ -17,5 +19,9 @@ Below is the overview of the Functions in the class and what they do:
 |  `vector MatrixToVector(const matrix &mat);` | Transforms a matrix to a vector. **Returns a Vector** |
 | `vector ArrayToVector(const double &Arr[]);`  `vector ArrayToVector(const int &Arr[]);` | **Returns a vector** with the same values as the passed/ referenced array | 
 | `bool VectorToArray(const vector &v,double &arr[]);` `bool VectorToArray(const vector &v,int &arr[]);` |  Passes the given vector to a referenced array. **Returns true(1) if successful otherwise, it returns false(zero)** |
+| `void RemoveCol(matrix &mat, ulong col);` `void RemoveMultCols(matrix &mat, int &cols[]);` | Removes a single column and Multiple columns respectively from the given matrix |
+| `void VectorRemoveIndex(vector &v, ulong index);` | Just Like [Array Remove](https://www.mql5.com/en/docs/array/arrayremove). This function removes just a specific value at a given index from a vector |
+| `void XandYSplitMatrices(const matrix &matrix_, matrix &xmatrix, vector &y_vector, int y_column=-1);` | Splits the matrix into independent variables matrix and a target variable vector. The y_column dictates which is the target vector, if left to default value the last column of a matrix will be treated as the dependent variable/y vector |
+| `void TrainTestSplitMatrices(matrix &matrix_,matrix &x_train,vector &y_train,matrix &x_test, vector &y_test,double train_size=0.7,uint random_state=NULL);` | Just like [sklearn.train_test_split](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html) This function splits the given dataset matrix into random training and testing datasets |
 
-  
+ 
