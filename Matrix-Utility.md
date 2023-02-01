@@ -26,12 +26,14 @@ Below is the overview of the Functions in the class and what they do:
 | `matrix DesignMatrix(matrix &x_matrix);` | Creates a [Design Matrix](https://en.wikipedia.org/wiki/Design_matrix) out of a given matrix. _**Returns a matrix**_ |
 | `matrix OneHotEncoding(vector &v);` |  Create a One Hot encoded matrix from a given vector of classes. [Why is it important?](https://machinelearningmastery.com/why-one-hot-encode-data-in-machine-learning/). **_It returns a matrix_** |
 | `vector Classes(vector &v);` | Returns the number of classes available in a vector of integers. For example, a vector of {1,0,0} has 2 classes This function returns the vector of classes available in a given vector. In this case, it will return {1,0} |
-| `vector Random(int min, int max, int size,uint random_stat=NULL);`  `vector Random(double min, double max, int size,uint random_stat=NULL);`  | **Returns a vector integer and double** random generated pseudo numbers respectively |
+| `vector Random(int min, int max, int size,uint random_stat=NULL);` <br> <br>  `vector Random(double min, double max, int size,uint random_stat=NULL);`  | **Returns a vector integer and double** random generated pseudo numbers respectively |
 | `vector Append(vector &v1, vector &v2);` | Appends vector v2 at the end of vector v1. **_Returns a vector_**. For example v1={1,2} v2={3,4} The returned vector will be {1,2,3,4} |
 | `bool Copy(const vector &src,vector &dst,ulong src_start,ulong total=WHOLE_ARRAY);` | Like [ArrayCopy](https://www.mql5.com/en/docs/array/arraycopy), It copies one vector into another |
 | `vector Search(const vector &v, int value);` | Searches a given value in the given vector v. **Returns all the index the value was found** |
 | `void ReverseOrder(vector &v);` | It sorts the vector in a backward direction. For example: vector is ={1,2,3,4} will be set to {4,3,2,1} |
-| `matrix DBtoMatrix(int db_handle, string table_name,string &column_names[],int total=WHOLE_ARRAY);` | Loads the Entire SQLite database to a matrix. **_Returns a matrix, of course, you think!!!_**
+| `matrix DBtoMatrix(int db_handle, string table_name,string &column_names[],int total=WHOLE_ARRAY);` | Loads the Entire SQLite database to a matrix. **_Returns a matrix, of course, you think!!!_** |
+| `matrix HadamardProduct(matrix &a, matrix &b);` | Element wise matrix multiplication. **returns matrix** |
+| `void  Shuffle(vector &v, int random_state=-1);` <br> <br> `void  Shuffle(matrix &matrix_,int random_state=-1);` | Just like [numpy.shuffle](https://numpy.org/doc/stable/reference/random/generated/numpy.random.shuffle.html). It shuffles vector and matrices respectively |
 
 For a more detailed explanation read this Article [https://www.mql5.com/en/articles/11858](https://www.mql5.com/en/articles/11858)
  
