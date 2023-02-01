@@ -15,6 +15,7 @@ Below is the overview of the Functions in the class and what they do:
 |  `void WriteCsv(string csv_name, matrix &Matrix, string &header[], int digits=5);`  | Writes a matrix to a CSV file you assign it to.            |                                                                              
 |  `matrix ReadCsvEncode(string file_name, string delimiter=",");` | Reads a CSV with string values by assigning the integers to similar strings in a column |                                
 |  `matrix ReadCsv(string file_name, string delimiter=",");`  | Reads a CSV file. **Returns the matrix of those values from CSV** |
+| `bool ReadCsvAsStrings(string file_name,string &array[][COLS], string delimiter=",");` | Reads the entire csv file in string formats then stores them to a dynamic array. **Returns true if successful otherwise it returns false** |
 |  `matrix VectorToMatrix(const vector &v, ulong cols=1);` | Transforms the given vector to a matrix of given input columns. **It returns a Matrix** |
 |  `vector MatrixToVector(const matrix &mat);` | Transforms a matrix to a vector. **Returns a Vector** |
 | `vector ArrayToVector(const double &Arr[]);`  `vector ArrayToVector(const int &Arr[]);` | **Returns a vector** with the same values as the passed/ referenced array | 
