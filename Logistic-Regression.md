@@ -1,11 +1,11 @@
-Creating a Logistic Regression Model Instance
+**Creating a Logistic Regression Model Instance**
 
-Now since the logistic regression is just a linear regression model with a threshold added the Class(es) instance of this model is the same as the [Linear regression Model](https://github.com/MegaJoctan/MALE5/wiki/Linear-Regression) 
+Now since the logistic regression is just a linear regression model with a threshold added; The Class instance of this model differs slightly from those of [Linear regression Model](https://github.com/MegaJoctan/MALE5/wiki/Linear-Regression) 
 
 ```MQL5
    public:
-      CLogisticRegression::CLogisticRegression(matrix &x_matrix, vector &y_vector);
-      CLogisticRegression(matrix<double> &x_matrix,vector &y_vector, double Lr, uint iters = 1000);
+      CLogisticRegression::CLogisticRegression(matrix &x_matrix, vector &y_vector); //LOGISTIC REGRESSION BY Least squares
+      CLogisticRegression(matrix<double> &x_matrix,vector &y_vector, double Lr, uint iters = 1000); //LOGISTIC REGRESSION BY Gradient descent
 ```
 
 > Let's see how one can use this class to make a trading decision.
