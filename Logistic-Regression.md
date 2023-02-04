@@ -106,6 +106,8 @@ CPreprocessing pre_processing;
 **So here is what is on the Main Function**
 
 ```MQL5
+void OnTick()
+ {
    ArraySetAsSeries(rsi_buff,true);
    CopyBuffer(rsi_handle,0,0,TRAIN_BARS,rsi_buff); //get rsi values
 
@@ -117,7 +119,7 @@ CPreprocessing pre_processing;
     pre_processing.Standardization(xtrain);
 
     
-    int signal = (int)Log_reg.LogregModelPred(xtrain.Row(0)); //predict the next price using the rsi indicator
+    int signal = (int)Log_reg.LogregModelPred(xtrain.Row(0)); //predict the next price using the CURRENT/RECENT RSI INDICATOR READINGS/VALUE
     
     if (signal==0)
       {
@@ -127,7 +129,9 @@ CPreprocessing pre_processing;
       { 
        //Open a buy trade
       }
+ }
 ```
+> The Process of collecting all the data `CopyBuffer(rsi_handle,0,0,TRAIN_BARS,rsi_buff);` then Normalizing the entire independent variable matrix `pre_processing.Standardization(xtrain);` comes with a high computational price, performing this operation on every tick may cause your program to be super slow when you have big datasets. Performing this operation on the opening of a [new Bar](https://www.mql5.com/en/articles/159) is one of the wise things you can do.
 
 
 
