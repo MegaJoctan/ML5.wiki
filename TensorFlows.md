@@ -53,3 +53,11 @@ int OnInit()
 ![bandicam 2023-02-09 19-48-01-230](https://user-images.githubusercontent.com/65341461/217881825-e63b187b-f73b-4dad-8fef-2d403b4ca1e8.png)
 
 Tensors are such a powerful thing because they are able to store a multi-dimensional matrix inside a matrix, this can help build very flexible NN architectures, and also it can help link matrices during backpropagation
+
+Here is the table for the functions in a  current state of the class:
+| Function                       |                    Usage                                         |
+| ------------------------------ | -----------------------------------------------------------------|
+| `CTensors(uint DIM);        `  |  LIBRARY INITIALIZATION, DIM sets the size of the 1D tensor      |
+| `bool TensorAdd(matrix &mat_, ulong POS);` | Adds a matrix to a Tensor at an index of a given POS. **returns true if successful, else returns false |
+| `void TensorPrint();`          | Prints the entire tensor                                         |
+| `matrix Tensor(ulong POS);`    | Returns a matrix located at a POS index in a tensor              |
