@@ -48,7 +48,8 @@ int OnInit()
    return(INIT_SUCCEEDED);
   }
 ```
-Output:
+**Output**:
+
 ![bandicam 2023-02-09 19-48-01-230](https://user-images.githubusercontent.com/65341461/217881825-e63b187b-f73b-4dad-8fef-2d403b4ca1e8.png)
 
 Tensors are such a powerful thing because they are able to store a multi-dimensional matrix inside a matrix, this can help build very flexible NN architectures, and also it can help link matrices during backpropagation
