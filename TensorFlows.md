@@ -54,7 +54,7 @@ int OnInit()
 
 Tensors are such a powerful thing because they are able to store a multi-dimensional matrix inside a matrix, this can help build very flexible NN architectures, and also it can help link matrices during backpropagation
 
-Here is the table for the functions in a  current state of the class:
+**Here is the table for the functions in the current state of the class:**
 | Function                       |                    Usage                                         |
 | ------------------------------ | -----------------------------------------------------------------|
 | `CTensors(uint DIM);        `  |  LIBRARY INITIALIZATION, DIM sets the size of the 1D tensor      |
