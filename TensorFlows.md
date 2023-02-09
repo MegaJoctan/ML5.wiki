@@ -48,6 +48,7 @@ int OnInit()
    return(INIT_SUCCEEDED);
   }
 ```
+
 **Output**:
 
 ![bandicam 2023-02-09 20-03-26-659](https://user-images.githubusercontent.com/65341461/217885691-6c640efa-36d9-4fe1-9d28-3df384d5c6f9.png)
