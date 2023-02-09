@@ -41,7 +41,7 @@ int OnInit()
    input_tensors.TensorAdd(input_2,1);
    weight_tensor.TensorAdd(w_2,1);
    
-   Print("Input 1\n",input_tensors.Tensor(0),"\nweight 1\n",weight_tensor.Tensor(1));
+   Print("Input 1\n",input_tensors.Tensor(0),"\nweight 1\n",weight_tensor.Tensor(0));
    
 //---
 
@@ -50,7 +50,7 @@ int OnInit()
 ```
 **Output**:
 
-![bandicam 2023-02-09 19-48-01-230](https://user-images.githubusercontent.com/65341461/217881825-e63b187b-f73b-4dad-8fef-2d403b4ca1e8.png)
+![bandicam 2023-02-09 20-03-26-659](https://user-images.githubusercontent.com/65341461/217885691-6c640efa-36d9-4fe1-9d28-3df384d5c6f9.png)
 
 Tensors are such a powerful thing because they are able to store a multi-dimensional matrix inside a matrix, this can help build very flexible NN architectures, and also it can help link matrices during backpropagation
 
