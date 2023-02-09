@@ -4,7 +4,7 @@ A tensor is an algebraic object that describes or contains a multilinear relatio
 
 ![img](https://upload.wikimedia.org/wikipedia/commons/4/45/Components_stress_tensor.svg)
 
-I have introduced a 1D Tensor to this very first version of the class as I think it is more than enough complex for all the Neural nets models we may build, also it gives us the flexible advantage while keeping track of each tensor component.
+I have introduced a 1D Tensor to this very first version of the class as I think it is more than enough complex for all the Neural nets models we may build, also it gives us the flexible advantage while keeping track of each tensor component. _But might require us to write a little bit of code._
 
 To understand how this tensor thing works out let's create two tensors, One for the inputs of our NN and one for the Weights.
 
