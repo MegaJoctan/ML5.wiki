@@ -20,6 +20,8 @@ CS	0	20:53:31.049	 	Average   0.59    0.59    0.59      0.59    300.0
 CS	0	20:53:31.049		W Avg     0.59    0.59    0.59      0.59    300.0
 
 ```
+Note that:
+True Positives are the diagonal elements of the confusion matrix, False Positives are the sum of the column (excluding the diagonal element), and False Negatives are the sum of the row (excluding the diagonal element).
 # Precision
 This is the measure of accuracy that the specific class was predicted
 It is calculated as:
@@ -36,4 +38,13 @@ Corresponds to the true Negative rate of the considered class
 Calculated as;
 `Specificity = TN/(TN+FP)`
 
+# F1 Score
+The F1 score is a measure of a classifier's performance that takes into account both precision and recall.
+Calculated as:
+`f1 score = 2 x (Precision x recall)/ (Precision + Recall)`
 
+**Things to Notice:**
+* The total number of test examples of any class would be the sum of the corresponding row (i.e TN and FN for that class)
+* The total number of FN's for a class is the sum of all the values in the corresponding row(Excluding TP)
+* The total number of FP's for a class is the sum of the values in the corresponding column(excluding TP)
+* The total number of TN's for a certain class will be the sum of all the columns and rows excluding that class row and column
