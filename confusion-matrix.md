@@ -48,3 +48,6 @@ Calculated as:
 * The total number of FN's for a class is the sum of all the values in the corresponding row(Excluding TP)
 * The total number of FP's for a class is the sum of the values in the corresponding column(excluding TP)
 * The total number of TN's for a certain class will be the sum of all the columns and rows excluding that class row and column
+
+
+![73398061_404622220206702_389785746916152949_n](https://user-images.githubusercontent.com/65341461/219118503-10f82699-eed3-4652-b0d5-a6665c694e7c.jpg)
