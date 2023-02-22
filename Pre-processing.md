@@ -149,3 +149,5 @@ CS	0	22:16:19.845	DB CHECK (EURUSD,H1)	 [300]
 CS	0	22:16:19.845	DB CHECK (EURUSD,H1)	 [400]
 CS	0	22:16:19.845	DB CHECK (EURUSD,H1)	 [500]]
 ```
+![normalize meme](https://user-images.githubusercontent.com/65341461/220736769-9183b72b-f4e9-48f4-87ba-1c7f47aab80b.jpg)
+
