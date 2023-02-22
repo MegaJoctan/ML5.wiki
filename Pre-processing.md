@@ -66,3 +66,86 @@ Standardization has several advantages. It is less sensitive to outliers than Mi
 One potential issue with standardization is that it may not work well with features that have a skewed distribution. In such cases, a different normalization technique may be more appropriate.
 
 In summary, standardization is a powerful normalization technique that transforms data to have a mean of 0 and a standard deviation of 1. It is useful for data that are normally distributed and less sensitive to outliers.
+
+## Using the Pre-processing library
+
+```MQL5
+#include <MALE5\preprocessing.mqh>;
+
+CPreprocessing  *normalize_x;
+CPreprocessing  *normalize_y;
+```
+It is very important that the class is called differently because each class needs to retain all the information on how the data was normalized such as the data mean, std, max, and min _depending on the method that was used_, this information is then used to reverse normalize the data, in simple words to return the data to where it was before normalization.
+```MQL5   
+int OnInit()
+  {
+//---
+   
+   matrix x = {{1,10}, 
+               {2,20},  
+               {3,30},
+               {4,40},
+               {5,50}};
+               
+   matrix y = {{100},
+               {200},
+               {300},
+               {400},
+               {500}};
+  
+
+   normalize_x = new CPreprocessing(x, NORM_MIN_MAX_SCALER);
+   normalize_y = new CPreprocessing(y, NORM_MIN_MAX_SCALER);
+   
+   Print("Normalized x\n",x,"\nNOrmalized y\n",y);
+  
+//---
+
+   return(INIT_SUCCEEDED);
+  }
+```
+Outputs:
+```
+CS	0	22:08:33.992	DB CHECK (EURUSD,H1)	Normalized x
+CS	0	22:08:33.992	DB CHECK (EURUSD,H1)	[[0,0]
+CS	0	22:08:33.992	DB CHECK (EURUSD,H1)	 [0.25,0.25]
+CS	0	22:08:33.992	DB CHECK (EURUSD,H1)	 [0.5,0.5]
+CS	0	22:08:33.992	DB CHECK (EURUSD,H1)	 [0.75,0.75]
+CS	0	22:08:33.992	DB CHECK (EURUSD,H1)	 [1,1]]
+CS	0	22:08:33.992	DB CHECK (EURUSD,H1)	NOrmalized y
+CS	0	22:08:33.992	DB CHECK (EURUSD,H1)	[[0]
+CS	0	22:08:33.992	DB CHECK (EURUSD,H1)	 [0.25]
+CS	0	22:08:33.992	DB CHECK (EURUSD,H1)	 [0.5]
+CS	0	22:08:33.992	DB CHECK (EURUSD,H1)	 [0.75]
+CS	0	22:08:33.992	DB CHECK (EURUSD,H1)	 [1]]
+```
+## Calling the Class Constructor
+When calling this constructor you need to give it the normalization technique you want it to perform on your dataset 
+
+` CPreprocessing(matrix &matrix_, norm_technique NORM_MODE); `
+
+The NORM_MODE can be one among these three
+```
+enum norm_technique
+ {
+   NORM_MIN_MAX_SCALER, //Min max scaler
+   NORM_MEAN_NORM, //Mean normalization
+   NORM_STANDARDIZATION, //Standardization
+   NORM_NONE //Do not normalize | nothing will take place.
+ }; 
+```
+Here is how you can reverse normalize the data that has been scaled down because most of the time during training you need to normalize the data but you won't be using this data normalized data to make real-time predictions on the market.
+```
+CS	0	22:16:19.845	DB CHECK (EURUSD,H1)	Reverse Normalized x
+CS	0	22:16:19.845	DB CHECK (EURUSD,H1)	[[1,10]
+CS	0	22:16:19.845	DB CHECK (EURUSD,H1)	 [2,20]
+CS	0	22:16:19.845	DB CHECK (EURUSD,H1)	 [3,30]
+CS	0	22:16:19.845	DB CHECK (EURUSD,H1)	 [4,40]
+CS	0	22:16:19.845	DB CHECK (EURUSD,H1)	 [5,50]]
+CS	0	22:16:19.845	DB CHECK (EURUSD,H1)	y
+CS	0	22:16:19.845	DB CHECK (EURUSD,H1)	[[100]
+CS	0	22:16:19.845	DB CHECK (EURUSD,H1)	 [200]
+CS	0	22:16:19.845	DB CHECK (EURUSD,H1)	 [300]
+CS	0	22:16:19.845	DB CHECK (EURUSD,H1)	 [400]
+CS	0	22:16:19.845	DB CHECK (EURUSD,H1)	 [500]]
+```
