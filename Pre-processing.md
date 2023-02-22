@@ -134,6 +134,7 @@ enum norm_technique
    NORM_NONE //Do not normalize | nothing will take place.
  }; 
 ```
+## Reverse Normalize the Scaled data
 Here is how you can reverse normalize the data that has been scaled down because most of the time during training you need to normalize the data but you won't be using this data normalized data to make real-time predictions on the market.
 ```MQL5
    normalize_x.ReverseNormalization(x);
