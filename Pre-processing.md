@@ -135,6 +135,13 @@ enum norm_technique
  }; 
 ```
 Here is how you can reverse normalize the data that has been scaled down because most of the time during training you need to normalize the data but you won't be using this data normalized data to make real-time predictions on the market.
+```MQL5
+   normalize_x.ReverseNormalization(x);
+   normalize_y.ReverseNormalization(y);
+  
+   Print("Reverse Normalized x\n",x,"\ny\n",y);
+```
+Output:
 ```
 CS	0	22:16:19.845	DB CHECK (EURUSD,H1)	Reverse Normalized x
 CS	0	22:16:19.845	DB CHECK (EURUSD,H1)	[[1,10]
