@@ -90,7 +90,9 @@ CS	0	15:34:40.467	DB CHECK (EURUSD,D1)	 [0.4,0.5,0.6]]
 **Here is the table for the functions in the current state of the class:**
 | Function                       |                    Usage                                         |
 | ------------------------------ | -----------------------------------------------------------------|
-| `CTensors(uint DIM);        `  |  LIBRARY INITIALIZATION, DIM sets the size of the 1D tensor      |
+| `CTensors(uint DIM);`          |  LIBRARY INITIALIZATION, DIM sets the size of the 1D tensor      |
 | `bool TensorAdd(matrix &mat_, ulong POS);` | Adds a matrix to a Tensor at an index of a given POS. **returns true if successful, else returns false |
 | `void TensorPrint();`          | Prints the entire tensor                                         |
 | `matrix Tensor(ulong POS);`    | Returns a matrix located at a POS index in a tensor              |
+| `TensorFill(double value)`     | Fills the entire tensor with a given value                       |
+| `bool TensorAppend(vector &v, ulong POS)` | Appends a given vector to a matrix at POS index in a tensor |
