@@ -10,11 +10,13 @@ I have introduced a 1D Tensor to this very first version of the class as I think
 
 To understand how this tensor thing works out let's create two tensors, One for the inputs of our NN and one for the Weights.
 
+## Adding Matrices to Tensors
+
 ```MQL5
 #include <MALE5\Tensors.mqh>
 
-CTensors *weight_tensor;
-CTensors *input_tensors;
+CTensors *weight_tensor; //declaring tensor for storing weights
+CTensors *input_tensors; //declaring tensor for storing inputs
 
 int OnInit()
   {
