@@ -2,7 +2,7 @@
 
 Let's say you want to create a trading robot/An expert Advisor. The first step would be to import the Linear Regression Library.
 
-![directory](https://user-images.githubusercontent.com/65341461/215279563-8f9b8216-fde8-4751-86a7-f48aab6e2720.png)
+![directory](https://user-images.githubusercontent.com/65341461/224659289-68bda811-adf6-4c37-bb63-88401c699b0e.png)
 
 `#include <MALE5\Linear Regression\Linear Regression.mqh>`
 
