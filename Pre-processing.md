@@ -5,6 +5,22 @@ This library contains techniques to normalize and reverse-normalize the given da
 * Mean Normalization
 * Standardization/ Z-score Normalization
 
+To get started you need to import the Library and give it the type of data you are working with;
+```MQL5
+#include <MALE5\preprocessing.mqh>
+CPreprocessing<vector, matrix> *norm_x;
+```
+
+## Instantiating Preprocessing Class
+The preprocessing class could be Instantiated using one of the following;
+- `CPreprocessing<vector, matrix> *norm_x;`  For working with [double](https://www.mql5.com/en/docs/basis/types/double) values available in both vectors and matrices
+
+- `CPreprocessing<vectorf, matrixf> *norm_x;`  For working with [float](https://www.mql5.com/en/docs/basis/types/double) values available in both vectors and matrices
+
+- `CPreprocessing<vectorc, matrixc> *norm_x;` For working with [complex](https://www.mql5.com/en/docs/basis/types/complex) values available in both vectors and matrices
+
+## 
+
 ## Min-Max Scaler
 MinMaxScaler is a normalization technique that scales the values of a numeric feature to a fixed range of [0, 1]. This technique works by subtracting the minimum value of the feature and then dividing by the range (max-min) of the feature.
 
