@@ -148,13 +148,13 @@ GP	0	01:30:45.979	preprocessing test (EURUSD,H1)	 [30,300]]
 
 Normalizing data is a common preprocessing step in machine learning for several important reasons:
 
-- Scale Independence: Machine learning models, particularly those based on techniques like gradient descent, are sensitive to the scale of the input features. Features with larger scales can dominate the learning process, potentially making smaller-scaled features less influential. Normalizing the data ensures that all features have a similar scale, making it easier for the model to learn their relationships.
+- **Scale Independence**: Machine learning models, particularly those based on techniques like gradient descent, are sensitive to the scale of the input features. Features with larger scales can dominate the learning process, potentially making smaller-scaled features less influential. Normalizing the data ensures that all features have a similar scale, making it easier for the model to learn their relationships.
 
-- Faster Convergence: Normalizing data can speed up the training process. When features are on different scales, it may require more iterations for the model to converge to an optimal solution. Normalization can help gradient-based optimization algorithms converge faster.
+- **Faster Convergence**: Normalizing data can speed up the training process. When features are on different scales, it may require more iterations for the model to converge to an optimal solution. Normalization can help gradient-based optimization algorithms converge faster.
 
-- Improved Generalization: Normalizing data can help the model generalize better to new, unseen data. When features are on different scales, the model might overfit the training data and perform poorly on unseen data. Normalization can help prevent overfitting and improve model generalization.
+- **Improved Generalization**: Normalizing data can help the model generalize better to new, unseen data. When features are on different scales, the model might overfit the training data and perform poorly on unseen data. Normalization can help prevent overfitting and improve model generalization.
 
-- Better Interpretability: Normalized data can make it easier to interpret the model's coefficients or feature importances. When features are on different scales, it becomes challenging to compare their contributions to the model's predictions.
+- **Better Interpretability**: Normalized data can make it easier to interpret the model's coefficients or feature importances. When features are on different scales, it becomes challenging to compare their contributions to the model's predictions.
 
 
 ![normalize meme](https://user-images.githubusercontent.com/65341461/220736769-9183b72b-f4e9-48f4-87ba-1c7f47aab80b.jpg)
