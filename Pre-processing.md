@@ -146,7 +146,7 @@ DF	0	01:30:45.979	preprocessing test (EURUSD,H1)	 [20,200]
 GP	0	01:30:45.979	preprocessing test (EURUSD,H1)	 [30,300]]
 ```
 
-Normalizing data is a common preprocessing step in machine learning for several important reasons:
+## Why Normalize
 
 - **Scale Independence**: Machine learning models, particularly those based on techniques like gradient descent, are sensitive to the scale of the input features. Features with larger scales can dominate the learning process, potentially making smaller-scaled features less influential. Normalizing the data ensures that all features have a similar scale, making it easier for the model to learn their relationships.
 
