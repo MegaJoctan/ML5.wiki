@@ -159,3 +159,29 @@ GP	0	01:30:45.979	preprocessing test (EURUSD,H1)	 [30,300]]
 
 ![normalize meme](https://user-images.githubusercontent.com/65341461/220736769-9183b72b-f4e9-48f4-87ba-1c7f47aab80b.jpg)
 
+## Label Encoder
+
+Label encoder is a part of the preprocessing package, as it helps encode string values from a CSV file into integers and double values which are useful to machine learning algorithms
+```MQL5
+#include <MALE5\preprocessing.mqh>
+
+CLabelEncoder label_encoder;
+//+------------------------------------------------------------------+
+//| Expert initialization function                                   |
+//+------------------------------------------------------------------+
+int OnInit()
+  {
+//---
+   
+   string data[] = {"B","A","a","c","Z"};
+   
+   Print("Encoded vector: ",label_encoder.encode(data));
+
+   return(INIT_SUCCEEDED);
+  }
+```
+**outputs**
+```bash 
+2023.12.07 09:31:56.637	Pandas-test (EURUSD,H1)	Encoded vector: [3,1,2,4,5]
+```
+This function encodes following the alphabetical order in string values example A > a
