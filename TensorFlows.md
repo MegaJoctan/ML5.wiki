@@ -1,100 +1,63 @@
-# Tensor is an Easy Way forward to Neural Nets
+## Tensors.mqh: MQL5 Library for Multidimensional Data Representation
 
-A tensor is an algebraic object that describes or contains a multilinear relationship between vectors and matrices. Tensors may map between different things such as vectors, scalars, and arrays. These arrays, vectors, and matrices can be described as vectors too, Bui you can think of a tensor as a matrix inside a matrix, a vector inside a vector(vector of vectors), and an array of arrays. For more info: Read [Tensors](https://en.wikipedia.org/wiki/Tensor)
+The `Tensors.mqh` library introduces the `CTensors` class, offering a structured approach to handling multidimensional data in MQL5. This class can be particularly beneficial for machine learning applications that often involve working with data in higher dimensions.
 
 ![img](https://upload.wikimedia.org/wikipedia/commons/4/45/Components_stress_tensor.svg)
 
-I have introduced a 1D Tensor to this very first version of the class as I think it is more than enough complex for all the Neural nets models we may build, also it gives us the flexible advantage while keeping track of each tensor component. _But might require us to write a little bit of code._
+**Key Functionalities:**
 
-> Tensors are used in machine learning algorithms for operations such as matrix multiplication, convolution, and pooling. Tensors are also used for storing and manipulating the weights and biases of neural networks during training and inference. Overall, Tensors are crucial data structure in machine learning that allows for efficient computation and representation of complex data. 
+* **Constructor:**
+    * `CTensors(uint DIM)`: Creates a new `CTensors` object with the specified number of dimensions (`DIM`).
 
-To understand how this tensor thing works out let's create two tensors, One for the inputs of our NN and one for the Weights.
+**Data Storage:**
 
-## Adding Matrices to Tensors
+* The `CTensors` class internally utilizes an array of `CMatrix` objects (`matrices[]`). Each `CMatrix` instance holds a single MQL5 `matrix` object, effectively creating a multidimensional structure.
 
-```MQL5
-#include <MALE5\Tensors.mqh>
+**Public Methods:**
 
-CTensors *weight_tensor; //declaring tensor for storing weights
-CTensors *input_tensors; //declaring tensor for storing inputs
+* **Add (template):**
+    * Adds an `matrix<T>` (matrix of type `T`) to the `CTensors` object at a specified position (`POS`).
+    * Supports different data types (`T`) through templating.
+* **Append (template):**
+    * Appends a vector of type `T` to a specific dimension (`POS`) of the `CTensors` object.
+    * Useful for creating tensors from data stored in individual vectors.
+* **Print_():**
+    * Prints a human-readable representation of the contents of the `CTensors` object.
+* **Get(ulong POS):**
+    * Retrieves the `matrix` object at a specified position (`POS`) within the `CTensors` structure.
+* **Fill (template):**
+    * Fills all elements of the `CTensors` object with a specified value (`value`) of type `T`.
+* **MemoryClear():**
+    * Releases memory allocated for the internal `CMatrix` objects to avoid memory leaks.
 
-int OnInit()
-  {
-//---
-   
-   weight_tensor = new CTensors(2); //2 weights for the layers
-   input_tensors = new CTensors(2); //2 inputs for the layers
-   
-   matrix input_1 = {{1,2}};
-   matrix w_1 = {
-                  {0.1,0.2,0.3},
-                  {0.4,0.5,0.6}
-                  };
-                  
-   input_tensors.TensorAdd(input_1,0); //Adding the input matrix at index 0 in a tensor
-   weight_tensor.TensorAdd(w_1,0);     //Adding the weight matrix at index 1 in a tensor
-   
-   matrix input_2 = {{3,4}};
-   matrix w_2 = {
-                  {0.8,0.8},
-                  {0.9, 0.9}
-                };
-   
-   input_tensors.TensorAdd(input_2,1);
-   weight_tensor.TensorAdd(w_2,1);
-   
-   Print("Input 1\n",input_tensors.Tensor(0),"\nweight 1\n",weight_tensor.Tensor(0));
-   
-//---
+**Note:**
 
-   return(INIT_SUCCEEDED);
-  }
+* The provided documentation serves as an overview. The specific implementation details and error handling mechanisms within the `CTensors` class are not explicitly explained here.
+* Refer to the `Tensors.mqh` file for the full implementation and code comments for a comprehensive understanding.
+
+**Usage Example:**
+
+```mql5
+// Example: Creating a 2D tensor and adding data
+
+CTensors tensor(2); // 2 dimensions
+
+matrix<double> mat_1 = {{1.2, 3.4}, {5.6, 7.8}};
+vector<int> vec_2 = {10, 20, 30};
+
+tensor.Add(mat_1, 0); // Add matrix to the first dimension
+tensor.Append(vec_2, 1); // Append vector to the second dimension
+
+tensor.Print_(); // Print the contents of the tensor
+
+matrix retrieved_matrix = tensor.Get(0); // Get the matrix from the first dimension
+Print("Retrieved matrix:", retrieved_matrix);
+
+tensor.Fill(0.0); // Fill the tensor with zeros
+tensor.Print_(); // Print the modified tensor
+
+tensor.MemoryClear(); // Release memory used by the tensor
 ```
 
-**Output**:
-
-![bandicam 2023-02-09 20-03-26-659](https://user-images.githubusercontent.com/65341461/217885691-6c640efa-36d9-4fe1-9d28-3df384d5c6f9.png)
-
-> Tensors are such a powerful thing because they are able to store multi-dimensional matrices inside a dynamic array, this can help build very flexible NN architectures, and also it can help link weights, biases, derivatives and outputs matrices during backpropagation
-
-## Printing the Tensor
-```MQL5
-   Print("Weights tensor");
-   
-   Print("Input 1\n",input_tensors.Tensor(0),"\nweight 1\n",weight_tensor.Tensor(0));
-   
-   weight_tensor.TensorPrint();
+This documentation provides a solid foundation for understanding and utilizing the `CTensors` class for handling multidimensional data in your MQL5 projects, particularly within the domain of machine learning.
 ```
-Outputs:
-```
-CS	0	15:25:45.208	DB CHECK (EURUSD,D1)	Weights tensor
-CS	0	15:25:45.208	DB CHECK (EURUSD,D1)	TENSOR INDEX <<0>>
-CS	0	15:25:45.208	DB CHECK (EURUSD,D1)	[[0.1,0.2,0.3]
-CS	0	15:25:45.208	DB CHECK (EURUSD,D1)	 [0.4,0.5,0.6]]
-CS	0	15:25:45.208	DB CHECK (EURUSD,D1)	TENSOR INDEX <<1>>
-CS	0	15:25:45.208	DB CHECK (EURUSD,D1)	[[0.8,0.8]
-CS	0	15:25:45.208	DB CHECK (EURUSD,D1)	 [0.9,0.9]]
-```
-
-## Obtaining Matrices from Tensors
-The opposite of adding matrices to tensors. Let's extract the matrices
-```MQL5
-   Print("Weights tensor");
-   weight_tensor.TensorPrint();
-```
-outputs:
-```
-CS	0	15:34:40.467	DB CHECK (EURUSD,D1)	weights
-CS	0	15:34:40.467	DB CHECK (EURUSD,D1)	[[0.1,0.2,0.3]
-CS	0	15:34:40.467	DB CHECK (EURUSD,D1)	 [0.4,0.5,0.6]]
-```
-
-**Here is the table for the functions in the current state of the class:**
-| Function                       |                    Usage                                         |
-| ------------------------------ | -----------------------------------------------------------------|
-| `CTensors(uint DIM);`          |  LIBRARY INITIALIZATION, DIM sets the size of the 1D tensor      |
-| `bool TensorAdd(matrix &mat_, ulong POS);` | Adds a matrix to a Tensor at an index of a given POS. **returns true if successful, else returns false |
-| `void TensorPrint();`          | Prints the entire tensor                                         |
-| `matrix Tensor(ulong POS);`    | Returns a matrix located at a POS index in a tensor              |
-| `TensorFill(double value)`     | Fills the entire tensor with a given value                       |
-| `bool TensorAppend(vector &v, ulong POS)` | Appends a given vector to a matrix at POS index in a tensor |
