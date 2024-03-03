@@ -1,4 +1,4 @@
-## CrossValidation.mqh: MQL5 Library for K-Fold Cross-Validation
+## cross_validation.mqh: MQL5 Library for K-Fold Cross-Validation
 
 The `CrossValidation.mqh` library provides the `CCrossValidation` class, specifically designed for implementing K-Fold Cross-Validation in MQL5. This technique is essential for robustly evaluating the performance of machine learning models by dividing the data into training and validation sets multiple times.
 
