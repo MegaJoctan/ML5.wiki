@@ -44,12 +44,8 @@ The `CLabelEncoder` class offers:
 **Saving and Loading Models (Scalers):**
 
 * Each scaler class supports saving and loading models:
-    * `save(string save_dir, string column_names, bool common_dir=false)`: Saves the scaler model to a csv file.
-    * `load(string dir)`: Loads a previously saved scaler model from a csv file.
-
-**Documentation and Examples:**
-
-For detailed usage examples and full documentation, please refer to the comments within the `preprocessing.mqh` library file.
+    * `save(string save_dir)`: Saves the scaler model to a given directory/folder.
+    * `load(string dir)`: Loads a previously saved scaler model from a given folder.
 
 **Additional Notes:**
 
