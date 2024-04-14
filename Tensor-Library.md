@@ -40,24 +40,33 @@ The `Tensors.mqh` library introduces the `CTensors` class, offering a structured
 ```mql5
 // Example: Creating a 2D tensor and adding data
 
-CTensors tensor(2); // 2 dimensions
-
-matrix<double> mat_1 = {{1.2, 3.4}, {5.6, 7.8}};
-vector<int> vec_2 = {10, 20, 30};
-
-tensor.Add(mat_1, 0); // Add matrix to the first dimension
-tensor.Append(vec_2, 1); // Append vector to the second dimension
-
-tensor.Print_(); // Print the contents of the tensor
-
-matrix retrieved_matrix = tensor.Get(0); // Get the matrix from the first dimension
-Print("Retrieved matrix:", retrieved_matrix);
-
-tensor.Fill(0.0); // Fill the tensor with zeros
-tensor.Print_(); // Print the modified tensor
-
-tensor.MemoryClear(); // Release memory used by the tensor
+#include <MALE5\Tensors.mqh>
+CTensors *tensor;
+//+------------------------------------------------------------------+
+//| Script program start function                                    |
+//+------------------------------------------------------------------+
+void OnStart()
+  {
+//---
+   tensor = new CTensors(2); //Tensor for storing two matrices
+   
+   matrix matrix1 = {{1,2},
+                     {103,23},
+                     {42,10}};
+                     
+   matrix matrix2 = {
+                     {10,20},
+                     {20,100}};
+   
+   tensor.Add(matrix1, 0); //adding the first matrix to the first index of the tensor
+   tensor.Add(matrix2, 1); //adding the second matrix to the second index of the tensor
+   
+   Print("Tensor");
+   tensor.Print_();
+   
+   delete (tensor); //Delete the tensor once you are done with it
+  }
 ```
+Outputs:
+![tensors output](https://github.com/MegaJoctan/MALE5/assets/65341461/f17c1419-d0c6-421e-94e9-5b8219cd0729)
 
-This documentation provides a solid foundation for understanding and utilizing the `CTensors` class for handling multidimensional data in your MQL5 projects, particularly within the domain of machine learning.
-```
