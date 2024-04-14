@@ -68,5 +68,6 @@ void OnStart()
   }
 ```
 Outputs:
+
 ![tensors output](https://github.com/MegaJoctan/MALE5/assets/65341461/f17c1419-d0c6-421e-94e9-5b8219cd0729)
 
